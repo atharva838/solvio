@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solvio: turn any problem into a plan</title>
+<meta name="description" content="Write down any problem, find the root cause, break it into steps and track it until it is solved. Plain HTML, CSS and JavaScript.">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('solvio.theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+
+<header class="top">
+  <a class="logo" href="#">Solvio</a>
+  <input id="search" type="search" placeholder="Search problems (press /)" aria-label="Search problems">
+  <button id="paletteBtn" class="ghost" type="button">Commands (Ctrl K)</button>
+  <button id="themeBtn" class="ghost" type="button">Dark mode</button>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <h1>What problem are you stuck on?</h1>
+      <p>Write it down. Ask why five times to find the root cause, split the fix into steps, and track it until it is solved.</p>
+      <form id="quick" class="quick">
+        <input id="qTitle" required maxlength="120" placeholder="e.g. Wi-Fi drops every evening" aria-label="Problem title">
+        <select id="qCat" aria-label="Category"></select>
+        <select id="qPri" aria-label="Priority"></select>
+        <input id="qDue" type="date" aria-label="Due date">
+        <button class="primary" type="submit">Add problem</button>
+      </form>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="stats" id="stats" aria-label="Summary"></section>
+    <section class="filters">
+      <select id="fCat" aria-label="Filter by category"></select>
+      <select id="fPri" aria-label="Filter by priority"></select>
+      <span class="sp"></span>
+      <button id="exportBtn" class="ghost" type="button">Export JSON</button>
+      <button id="importBtn" class="ghost" type="button">Import JSON</button>
+      <button id="clearBtn" class="ghost" type="button">Delete solved</button>
+      <input id="importFile" type="file" accept="application/json,.json" hidden>
+    </section>
+    <section class="board" id="board" aria-label="Problem board"></section>
+    <footer class="foot">Built with HTML, CSS and JavaScript. Your problems stay in this browser; export a backup any time.</footer>
+  </div>
+</main>
+
+<dialog id="detail" aria-label="Problem details"></dialog>
+
+<dialog id="palette" aria-label="Command palette">
+  <input id="palIn" placeholder="Type a command or a problem name" autocomplete="off" aria-label="Command">
+  <ul id="palList" role="listbox"></ul>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
